@@ -1,0 +1,7 @@
+Section 4 identities at random non-diagonal rational data: {'L': True, 'Jgen': True, 'Jhard': True, 'Jsoft': True, 'Bsum': True, 'sos': True, 'energy': True}
+(4.11): True (4.12): True 3557/2536
+(5.10) equals mine: True  (5.8) equals mine: True
+(5.11) Sturm: True True  Gamma(1/6)/2= 1.4016272403537
+finite laminate, 8 rounds: shear moduli 1.399247..1.403935, mean 1.4016135, K-24/17=-8.9e-16
+finite laminate, 16 rounds: shear moduli 1.400409..1.402780, mean 1.4016238, K-24/17=-4.4e-16
+finite laminate, 32 rounds: shear moduli 1.401014..1.402218, mean 1.4016264, K-24/17=2.2e-16

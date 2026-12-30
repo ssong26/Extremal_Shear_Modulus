@@ -1,0 +1,13 @@
+PASS state rule for L_p(s)
+PASS state rule for K(s)
+PASS equation for p
+PASS equation for g
+PASS equation for h
+PASS closed form p
+PASS closed form h
+PASS bulk modulus at s=1/6 is 24/17
+PASS equation for c
+PASS G' < F_g(s,G), x=1/2-s in [0,1/3]
+PASS C' < F_c(s,G,C), t=1/3-s in [0,1/6]
+PASS C(1/6)/2 > 1.4016272
+ALL PASS   M >= 1.4016272403537

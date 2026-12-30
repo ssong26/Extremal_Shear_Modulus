@@ -1,0 +1,15 @@
+PASS trace of L(R) is R
+PASS |L(R)|^2 = 6/7|R|^2-3/35(tr R)^2
+PASS h is harmonic and the family is 9-dimensional
+PASS hard phase: J = -1/540-|h|^2/12
+PASS soft phase: formula for J
+PASS sum w_l|B_l|^2 = -4/15+2/3|W|^2+6/5 det W
+PASS sum-of-squares identity
+PASS energy formula, soft
+PASS energy formula, hard
+  mean energy: 7*a**2/45 + a*(8*b/45 + 1/3) + b**2*(4*eta/175 + 37/450) + 2*b/15 + 3
+  mu(eta) = (632*eta + 861)/(56*(8*eta + 11))
+PASS mu(eta) = (861+632 eta)/(56(11+8 eta))
+PASS eta <= 119/144
+PASS mu <= 3557/2536
+ALL PASS

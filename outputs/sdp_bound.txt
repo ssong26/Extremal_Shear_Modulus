@@ -1,0 +1,4 @@
+36 36 15 3 337
+grid 1/3: status optimal_inaccurate, optimal value 1.4026013, 28 multipliers, 2 s
+grid 1/6: status optimal_inaccurate, optimal value 1.4026025, 28 multipliers, 3 s
+3557/2536 = 1.4026025

@@ -1,0 +1,4 @@
+  4 rounds: eta = 0.633106
+  8 rounds: eta = 0.646410
+ 16 rounds: eta = 0.651617
+extrapolated: eta = 0.6568, right side of (4.12) = 1.401926

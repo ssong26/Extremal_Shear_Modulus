@@ -1,0 +1,26 @@
+PASS  trace-free h has 9 parameters
+PASS  U_iijj - U_jjii = -(l_i - l_j)/30
+PASS  rows of U are symmetric and trace-free
+PASS  dual quadratic form N(a,b)
+PASS  min over y of the row form is 15 x^2/4
+PASS  d0 = tr W^3 - (tr W^2)^2
+PASS  sum l_i N(v_i) = (4 d0 - 5 det W sum (l_i-l_j)^2)/15
+PASS  Jensen remainder, row 1
+PASS  Jensen remainder, row 2
+PASS  Jensen remainder, row 3
+PASS  P - E = sum_cyc (-W_ia W_bc/6 + delta_bc Rm_ia)
+PASS  P_2233 - E_2233 - P_3322 + E_3322 = Rm_22 - Rm_33
+PASS  symbols of P_2233 and P_3322 agree
+PASS  dev(2W^2 - W) = dev(W + 2 cof W)
+PASS  dev(g nn + 2 M) = (g - tr M)(nn - I/3) + 2 M0
+PASS  constant 15^2 * 4/15 = 60
+PASS  average of tr W^3 is 19/72
+PASS  tr W^4 for trace one
+PASS  average |X|^2 = 5/36 - 2D/3
+PASS  variance 53/288 - D/4
+PASS  X part orthogonal to Hessians: 7/432 - D/2
+PASS  J >= 7/64800
+PASS  eta <= 10661/12960
+PASS  without the new restriction: 3557/2536
+PASS  M <= 319577/227848
+ALL PASS

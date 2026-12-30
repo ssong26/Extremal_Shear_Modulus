@@ -1,0 +1,464 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,enumitem}
+\usepackage[utf8]{inputenc}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Sym}{\mathrm{Sym}(3)}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\cof}{\operatorname{cof}}
+\newcommand{\sym}{\operatorname{sym}}
+\newcommand{\Lay}{\mathcal I}
+\newcommand{\Pairs}{\mathcal P}
+\newcommand{\GC}{\mathcal G}
+\setlist[itemize]{leftmargin=1.6em,itemsep=2pt,topsep=3pt}
+\setlist[enumerate]{leftmargin=2em,itemsep=2pt,topsep=3pt}
+
+\title{Bounds on the largest shear modulus of isotropic two-phase composites with minimal bulk modulus}
+\author{Siyuan Song\\[2pt]
+\small Providence, RI 02906, USA\\
+\small\href{mailto:songsiyuanxjtu@gmail.com}{\texttt{songsiyuanxjtu@gmail.com}}}
+\date{}
+\begin{document}\maketitle
+
+\begin{abstract}
+We consider three-dimensional composites of two isotropic elastic phases with bulk and shear moduli $(1,1)$ and $(2,2)$, mixed in equal volume fractions. Among isotropic composites whose bulk modulus is the smallest possible, $K_*=24/17$, let $M$ be the largest shear modulus. We prove
+\[
+ 1.4016272\ \le\ M\ \le\ \tfrac{3557}{2536}\approx 1.4026025 .
+\]
+The lower bound comes from an explicit limit of hierarchical laminates, whose shear modulus is obtained from two scalar differential equations. The upper bound uses three facts: the potential of a composite with minimal bulk modulus has a Hessian that is bounded on one side in the soft phase, with an explicit estimate of the violation along minimizing sequences; the determinant is a null Lagrangian on Hessians; and a pointwise inequality that we write as a sum of squares. An independent public comment posted on the same day contains the same upper bound and improves it to $319577/227848\approx1.4025886$. Together with our lower bound this gives $1.4016272\le M\le1.4025886$. The exact value of $M$ remains open.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+The effective bulk modulus $K_*$ and shear modulus $\mu_*$ of an isotropic mixture of two isotropic phases satisfy the bounds of Hashin and Shtrikman \cite{HS63}. The bounds on $K_*$ and on $\mu_*$ separately do not tell which pairs $(K_*,\mu_*)$ are possible. Coupled bounds are given by Berryman and Milton \cite{BM88}, by the translation method \cite{Milton02} and, for three-dimensional composites, in the recent work of Kern \cite{Kern26}. Milton lists the description of the attainable pairs among the open problems of the subject \cite{Milton21}.
+
+We study one corner of this set for one choice of phases:
+\begin{equation}\label{phases}
+ (K_1,\mu_1)=(1,1),\qquad (K_2,\mu_2)=(2,2),\qquad f_1=f_2=\tfrac12 .
+\end{equation}
+Phase 1 is called soft and phase 2 hard. The smallest possible bulk modulus is the Hashin--Shtrikman value $K_*=24/17$. Let $\GC$ be the set of effective tensors of such mixtures (defined in Section~\ref{sec:setup}) and
+\[
+ M=\max\{\mu:\ \text{the isotropic tensor with moduli }(24/17,\mu)\text{ belongs to }\GC\}.
+\]
+
+\begin{theorem}\label{main}
+For the phases \eqref{phases},
+\[
+ 1.4016272\ \le\ M\ \le\ \frac{3557}{2536}<1.4026026 .
+\]
+\end{theorem}
+
+The upper bound is not the best known one. It was found independently, and then improved to $M\le319577/227848<1.4025886$, by the author of a public comment \cite{U9}; see below and Remark~\ref{better}. With our lower bound this leaves a gap of less than $0.00097$. The Hashin--Shtrikman bounds alone give $123/88\approx1.39773\le\mu_*\le 87/61\approx1.42623$.
+
+\paragraph{Relation to earlier work.} At this corner the coupled bound of Berryman and Milton gives $M\le 1493/1064\approx1.4031955$; we recover it as a special case of \eqref{mueta}. Several contributions have been posted on a public problem page \cite{PC91062}. Zhang and Cui, who proposed the problem there, give $56925/40672\le M\le1493/1064-1/(2\cdot10^{9})$ with $56925/40672\approx1.3996$, as a result submitted for review. Ma proved $M\ge1.3999008$. A submission by Titov, dated 30 December 2026 and not yet accepted when we read it, contains $\frac75\le M<1493/1064-20/(361\cdot625^2)$, where the last term is about $1.4\cdot10^{-7}$, and a representation of $M$ as an iterated limit without error control. The upper bounds of Zhang and Cui and of Titov use mixed determinants of periodic Hessians, the type of null Lagrangian that we use in Section~\ref{sec:upper}. 
+
+A comment on Titov's submission by the GitHub user u9lyfish \cite{U9}, posted on 30 December 2026 at 22:31 UTC, states
+\[
+ 1.4011296\ \le\ M\ \le\ \frac{319577}{227848}\approx1.4025886
+\]
+and gives the arguments. On the way to its upper bound it obtains $M\le\frac{3557}{2536}$ in essentially the same way as we do in Section~\ref{sec:upper}. According to our work log, we had found both bounds of Theorem~\ref{main} earlier on the same day, before the comment was posted, and learned of the comment after the fourth draft of this paper. The upper bound of Theorem~\ref{main} is thus an independent proof of a bound that is also in \cite{U9}, and the bound $319577/227848$ is due to \cite{U9} alone. The lower bound of \cite{U9} comes from a different construction, a finite laminate of seven sequential laminates; we have not checked it. The lower bound of Theorem~\ref{main} is larger, and we have not found a larger one in the literature or on the problem page.
+
+The one-sided bound on the Hessian (Lemma~\ref{pos}) has close relatives. For structures that attain a Hashin--Shtrikman bound exactly, Liu applied the maximum principle to the second derivatives of the potential in the matrix phase, and combined the resulting sign with the null Lagrangian $\det$ to restrict the attainable bounds for multiphase conductors \cite{Liu11}; see also \cite{Liu10,LJL07}. For the obstacle problem in the whole space, the convexity of global solutions is well known \cite{EFW25}. The strategy of combining a sign with the determinant is thus due to Liu. What we add is a version for arbitrary measurable phase distributions that do not attain the bound, with an explicit estimate, as is needed for minimizing sequences, and the use of a fourth-order field and elastic trial fields. In two dimensions, quantitative rigidity estimates for gradient fields were used by Albin, Conti and Nesi to improve bounds for three-component conductors \cite{ACN07}. For three-material conductors, Cherkaev and Gibiansky \cite{CG26} recently derived bounds from polyconvexity and null Lagrangians under the assumption, stated there as a conjecture, that the optimal fields are positive semidefinite. Their problem is different, and Lemma~\ref{pos} does not prove their conjecture. The null Lagrangians that we use are classical \cite{BCO81}.
+
+\paragraph{Idea of the proof.} Let $\chi_2$ be the characteristic function of the hard phase, $\Delta\phi=\chi_2-\frac12$ on the torus and $W=\frac16I-\nabla\nabla\phi$. Then $\tr W=\chi_1$, and minimal bulk modulus means that $W=0$ in the hard phase. The maximum principle suggests that $W\ge0$ in the soft phase. The shear modulus of such a composite is bounded by a trial field that depends on the geometry only through one number $\eta\in[0,1]$, the fraction of the energy of a certain fourth-order harmonic field that lies in the hard phase. The identity $\av{\cof(\nabla\nabla\psi)\colon\nabla\nabla\phi}=0$, together with $W\ge0$, gives $\eta\le119/144$ instead of the trivial $\eta\le1$.
+
+For the lower bound we attach to the laminates symmetric matrices $S$. For the pure hard phase $S=0$, for the pure soft phase $S$ is any nonnegative matrix with trace one, and $S$ is averaged under lamination. Laminations with normal $n$ are only made between materials whose matrices differ by a multiple of $n\otimes n$. Then the effective tensor satisfies a linear relation that contains $S$, and an isotropic composite with $S=\frac16I$ has the minimal bulk modulus. Within this family we add infinitely thin layers, at first with normals in a plane and then with normals along the six axes of an icosahedron. In the limit one obtains ordinary differential equations.
+
+\paragraph{Limits.} The exact value of $M$ is not determined, and we do not know whether either bound is attained. The proofs are written for the phases \eqref{phases}; other moduli and volume fractions are not treated. Section~\ref{sec:num} contains numerical evidence that the ingredients used here do not give a better upper bound (the improvement in \cite{U9} uses an additional one), and that small changes of the construction do not give a better lower bound. This evidence is not a proof.
+
+\section{Setting and composites of minimal bulk modulus}\label{sec:setup}
+
+Let $\T=\R^3/\mathbb Z^3$, let $\av{\cdot}$ be the average over $\T$ and $\|\cdot\|$ the norm of $L^2(\T)$. $\Sym$ is the space of symmetric $3\times3$ matrices with $A\colon B=\tr(AB)$ and $|A|^2=A\colon A$. The tensors of the phases act by $C_iE=(K_i-\frac23\mu_i)(\tr E)I+2\mu_iE$. For a measurable set with characteristic function $\chi_2$ and $\av{\chi_2}=\frac12$ put $\chi_1=1-\chi_2$, $C=\chi_1C_1+\chi_2C_2$ and
+\begin{equation}\label{cell}
+ E\colon C_*(\chi_2)E=\min_{u\in H^1(\T;\R^3)}\av{(E+e(u))\colon C(E+e(u))},\qquad e(u)=\sym\nabla u .
+\end{equation}
+Let $\GC$ be the closure of the set of all $C_*(\chi_2)$. This is the set of all effective tensors of mixtures with volume fractions $\frac12$ in the sense of homogenization \cite{FM86,Milton02}. It is compact, and it contains the effective tensors of all finite and iterated laminates with these volume fractions, and their limits.
+
+Let $\phi$ be the periodic solution of $\Delta\phi=\chi_2-\frac12$ with mean zero, and
+\begin{equation}\label{RW}
+ R=\nabla\nabla\phi,\qquad W=\tfrac16I-R,\qquad \tr W=\chi_1,\qquad \av W=\tfrac16I .
+\end{equation}
+
+\begin{lemma}\label{bulk}
+For every $\chi_2$ with $\av{\chi_2}=\frac12$,
+\[
+ I\colon C_*(\chi_2)I\ \ge\ \tfrac{216}{17}+\big(\tfrac{18}{17}\big)^2\|\chi_2W\|^2 .
+\]
+\end{lemma}
+\begin{proof}
+Put $\alpha=\frac{14}{17}$ and $\delta C=C_2-C_1$, so that $\delta C\,I=3I$ and $I\colon\delta C\,I=9$. Let $e=I+e(u)$ be the minimizer in \eqref{cell} for $E=I$. Since $e\colon\delta C\,e=(e-\alpha I)\colon\delta C(e-\alpha I)+6\alpha\tr e-9\alpha^2$,
+\begin{equation}\label{split}
+ I\colon C_*I=F(e)-\tfrac92\alpha^2+\av{\chi_2(e-\alpha I)\colon\delta C(e-\alpha I)},\qquad F(e)=\av{e\colon C_1e}+6\alpha\av{\chi_2\tr e}.
+\end{equation}
+Consider $e_0=I-\frac{18}{17}R$, which is of the form $I+e(u_0)$ with $u_0=-\frac{18}{17}\nabla\phi$. Because $K_1+\frac43\mu_1=\frac73$,
+\[
+ \operatorname{div}\big(C_1e_0+3\alpha\chi_2I\big)=\nabla\Big(-\tfrac73\cdot\tfrac{18}{17}\,\Delta\phi+3\alpha\chi_2\Big)=0 .
+\]
+So $e_0$ minimizes the quadratic functional $F$ among the fields $I+e(u)$, and $F(e)=F(e_0)+\av{(e-e_0)\colon C_1(e-e_0)}$. For the value we use $\av{\chi_2\Delta\phi}=\frac14$ and the fact that at the minimum the terms of $F(I+e(u))$ of second order in $u$ equal $-\frac12$ of the terms of first order:
+\[
+ F(e_0)=9+9\alpha+\tfrac12\cdot6\alpha\cdot\big(-\tfrac{18}{17}\big)\tfrac14=9+9\alpha-\tfrac{27}{34}\alpha ,\qquad F(e_0)-\tfrac92\alpha^2=\tfrac{216}{17}.
+\]
+The eigenvalues of $C_1$ are $3,2$ and those of $\delta C$ are $3,2$. Hence \eqref{split} gives
+\[
+ I\colon C_*I-\tfrac{216}{17}\ \ge\ 2\|e-e_0\|^2+2\|\chi_2(e-\alpha I)\|^2\ \ge\ \|\chi_2(e_0-\alpha I)\|^2 ,
+\]
+and $e_0-\alpha I=\frac{3}{17}I-\frac{18}{17}\big(\frac16I-W\big)=\frac{18}{17}W$.
+\end{proof}
+
+If $C_*$ is isotropic, $I\colon C_*I=9K_*$, so $K_*\ge\frac{24}{17}$. This is the Hashin--Shtrikman bound. The point of the lemma is the following consequence: \emph{if $C_*(\chi_2^{(n)})$ converges to an isotropic tensor with bulk modulus $24/17$, then $\|\chi_2^{(n)}W^{(n)}\|\to0$.}
+
+\section{The sign of \texorpdfstring{$W$}{W}}\label{sec:pos}
+
+For a unit vector $e$ let $T=\partial_{ee}\Delta^{-1}$, the Fourier multiplier $(\xi\cdot e)^2/|\xi|^2$ for $\xi\ne0$ and $0$ for $\xi=0$. It is self-adjoint on $L^2(\T)$ and $0\le T^2\le T\le1$. For a function $v$ write $v_-=\max(-v,0)$.
+
+\begin{lemma}\label{pos}
+Let $\kappa\ge0$, let $\chi$ be the characteristic function of a measurable subset of $\T$, let $e$ be a unit vector and $v=\kappa-T\chi$. Then
+\[
+ \|v_-\|\ \le\ 2\,\|\chi v\|^{1/2}.
+\]
+In particular this holds for $v=e\cdot We$, with $\kappa=\frac16$ and $\chi=\chi_2$, for every $\chi_2$ as in Section~\ref{sec:setup}.
+\end{lemma}
+\begin{proof}
+For $t>0$ let $a=\chi/t$, $z=v+t$ and $g=\chi v$. Then $a(z-g)=\chi$, so
+\begin{equation}\label{zeq}
+ (1+Ta)z=\kappa+t+T(ag).
+\end{equation}
+
+\emph{Step 1: invertibility.} Let $a$ be measurable, bounded and nonnegative. If $(1+aT)F=f$, then multiplication with $TF$ gives $\av{F\,TF}+\av{a(TF)^2}=\av{f\,TF}$, and $\av{F\,TF}\ge\|TF\|^2$. So
+\begin{equation}\label{TF}
+ \|TF\|\le\|f\|,\qquad \|F\|\le(1+\sup a)\|f\| .
+\end{equation}
+The estimate is uniform for $\theta a$, $0\le\theta\le1$, so $1+aT$ is invertible by continuation in $\theta$. Its adjoint $1+Ta$ is then also invertible. Moreover $(1+Ta)^{-1}T=T(1+aT)^{-1}$ has norm at most one by \eqref{TF}.
+
+\emph{Step 2: $m:=(1+Ta)^{-1}1\ge0$.} First let $a\ge0$ be smooth. Let $f\ge0$ be smooth and $(1+aT)F=f$. Write $F=\av F+\Delta u$ with $u$ periodic. Then
+\[
+ \av F+\Delta u+a\,\partial_{ee}u=f .
+\]
+This is a uniformly elliptic equation with smooth coefficients, so $u$ is smooth. At a maximum point of $u$ we have $\Delta u+a\partial_{ee}u\le0$, and therefore $\av F\ge f\ge0$ at that point. Since $\av{mf}=\av{1\cdot(1+aT)^{-1}f}=\av F\ge0$ for all smooth $f\ge0$, we get $m\ge0$. For a general bounded $a\ge0$ choose smooth $a_k\ge0$ with $\sup a_k\le\sup a$ and $a_k\to a$ almost everywhere. If $F_k$ and $F$ are the solutions for the same $f$, then $F_k-F=(1+a_kT)^{-1}\big((a-a_k)TF\big)$, which tends to zero in $L^2$ by \eqref{TF} and dominated convergence. So again $\av{mf}=\av F=\lim\av{F_k}\ge0$.
+
+\emph{Step 3: conclusion.} By \eqref{zeq}, $z=(\kappa+t)m+r$ with $\|r\|\le\|ag\|=\|g\|/t$. Hence $v\ge-t+r$ and $\|v_-\|\le t+\|g\|/t$. If $g\neq0$ take $t=\|g\|^{1/2}$; if $g=0$ let $t\to0$.
+
+For the last statement, $e\cdot Re=T(\chi_2-\frac12)=T\chi_2$, so $e\cdot We=\frac16-T\chi_2$.
+\end{proof}
+
+The function $m$ is the invariant density of the operator $\Delta+a\,\partial_{ee}$, and Step 2 is the well-known positivity of such densities.
+
+\begin{lemma}\label{seq}
+Let $\av{\chi_2^{(n)}}=\frac12$ and $\|\chi_2^{(n)}W^{(n)}\|\to0$. Then there are measurable fields $\widehat W^{(n)}$ with $\widehat W^{(n)}=0$ where $\chi_2^{(n)}=1$, with $\widehat W^{(n)}\ge0$ and $\tr\widehat W^{(n)}=1$ where $\chi_1^{(n)}=1$, such that $W^{(n)}-\widehat W^{(n)}\to0$ in $L^p(\T)$ for every $p<\infty$.
+\end{lemma}
+\begin{proof}
+We drop the index $n$. Let $w_-$ be the negative part of the smallest eigenvalue of $W$. Given $\delta>0$ choose a finite $\delta$-net $N_\delta$ of the unit sphere. Then $w_-\le\sum_{e\in N_\delta}(e\cdot We)_-+2\delta|W|$. By Lemma~\ref{pos} the sum tends to zero in $L^2$, and $\|W\|$ is bounded; since $\delta$ is arbitrary, $\|w_-\|\to0$. In the soft phase let $W^+$ be the positive part of $W$ and $\widehat W=W^+/\tr W^+$. Here $1=\tr W\le\tr W^+\le1+3w_-$, so $|W-\widehat W|\le 6w_-$ there. In the hard phase $\widehat W=0$ and $|W-\widehat W|=\chi_2|W|$. This proves convergence in $L^2$. By the Calder\'on--Zygmund theorem $R$ is bounded in every $L^q$, $q<\infty$, uniformly in $n$, and $|\widehat W|\le1$. Interpolation gives convergence in $L^p$.
+\end{proof}
+
+\section{The upper bound}\label{sec:upper}
+
+\subsection{A fourth-order field and a null Lagrangian}
+
+Let $T_4$ be the field of totally symmetric fourth-order tensors with Fourier coefficients $\widehat{T_4}(\xi)=n\otimes n\otimes n\otimes n\,\widehat{\chi_2}(\xi)$, $n=\xi/|\xi|$, for $\xi\neq0$, and mean zero. Its trace over one pair of indices is $R$. We identify a symmetric fourth-order tensor with a quartic form in $X\in\R^3$ and split off the trace,
+\begin{equation}\label{decomp}
+ T_4=\mathcal L(R)+h,\qquad \mathcal L(R)(X)=\tfrac67|X|^2(X\cdot RX)-\tfrac3{35}(\tr R)|X|^4 ,
+\end{equation}
+where $h$ is trace-free (harmonic). The splitting is orthogonal at every point, and
+\begin{equation}\label{Lnorm}
+ |\mathcal L(R)|^2=\tfrac67|R|^2-\tfrac3{35}(\tr R)^2 .
+\end{equation}
+By Plancherel, $\av{|R|^2}=\av{|T_4|^2}=\av{(\chi_2-\frac12)^2}=\frac14$. For a single $n$ the right side of \eqref{Lnorm} with $R=n\otimes n$ is $\frac{27}{35}$. So
+\begin{equation}\label{N}
+ \av{|h|^2}=\tfrac14\big(1-\tfrac{27}{35}\big)=\tfrac2{35}=:N,\qquad \eta:=\av{\chi_2|h|^2}/N\in[0,1].
+\end{equation}
+
+Let $E^1,\dots,E^5$ be an orthonormal basis of the trace-free matrices in $\Sym$. For each $\alpha$ the field $T_4\colon E^\alpha$ is the Hessian of a periodic function, namely of $E^\alpha\colon\nabla\nabla\Delta^{-1}\phi$. Since the rows of the cofactor matrix of a Hessian are divergence free,
+\begin{equation}\label{null}
+ \av J=0,\qquad J:=\sum_{\alpha=1}^5\cof(T_4\colon E^\alpha)\colon R .
+\end{equation}
+In the same way $\av{\det W}=\det\av W=\frac1{216}$. (All fields are in every $L^p$, $p<\infty$, so both identities follow from the smooth case by approximation.) Both sums do not depend on the choice of the basis, and $J$ is a polynomial in $(R,h)$ that is invariant under simultaneous rotation.
+
+\begin{lemma}\label{Jform}
+If $W=0$ and $\tr R=\frac12$, that is $R=\frac16I$, then $J=-\frac1{540}-\frac1{12}|h|^2$. If $R=\frac16I-W$ with $\tr W=1$, then, with summation over repeated indices,
+\begin{equation}\label{Jsoft}
+ J=-\tfrac{221}{5292}+\tfrac{79}{1470}|W|^2+\tfrac{34}{49}\det W-\tfrac17h_{ijkl}W_{ij}W_{kl}+\tfrac5{12}|h|^2-h_{ijkl}h_{ijkm}W_{lm},
+\end{equation}
+\end{lemma}
+\begin{proof}
+For symmetric $G$, $\cof G\colon R=\tr(G^2R)-(\tr G)\,G\colon R+\frac12\big((\tr G)^2-|G|^2\big)\tr R$. With $G=T_4\colon E^\alpha$ and
+$\sum_\alpha E^\alpha_{kl}E^\alpha_{mn}=\frac12(\delta_{km}\delta_{ln}+\delta_{kn}\delta_{lm})-\frac13\delta_{kl}\delta_{mn}$ one gets
+\begin{equation}\label{Jgen}
+\begin{aligned}
+ J={}&T_{ijkl}T_{jmkl}R_{im}-\tfrac13\tr R^3-T_{ijkl}R_{ij}R_{kl}+\tfrac13(\tr R)|R|^2\\
+ &+\tfrac12\tr R\Big(|R|^2-\tfrac13(\tr R)^2-|T_4|^2+\tfrac13|R|^2\Big).
+\end{aligned}
+\end{equation}
+Inserting \eqref{decomp} and $R=\frac16I$ or $R=\frac16I-W$ gives the two formulas. This last step is a finite computation with rational numbers; it was also checked by computer directly from the definition \eqref{null} (Section~\ref{sec:ver}).
+\end{proof}
+
+\subsection{A pointwise inequality}
+
+\begin{lemma}\label{sos}
+Let $W\in\Sym$ with $W\ge0$, $\tr W=1$, let $h$ be a trace-free symmetric fourth-order tensor and $J$ as in \eqref{Jsoft}. Then
+\[
+ \tfrac56|h|^2-2J\ \ge\ \tfrac{163}{1890}-\tfrac4{35}|W|^2-\tfrac75\det W .
+\]
+\end{lemma}
+\begin{proof}
+By rotation invariance let $W=\operatorname{diag}(w_1,w_2,w_3)$. For $l=1,2,3$ let $h^l$ be the third-order tensor $h_{ijkl}$ with $l$ fixed; it is symmetric and trace-free. Let $B^l$ be the trace-free part of the symmetrization of $W\otimes e_l$, that is, $B^l=A^l-\frac15(\delta_{ij}a_k+\delta_{jk}a_i+\delta_{ik}a_j)$ with $A^l=\frac13(W_{ij}\delta_{kl}+W_{jk}\delta_{il}+W_{ik}\delta_{jl})$ and $a_k=A^l_{iik}$. Then $h^l\colon B^l=\sum_ih_{iill}w_i$, and so $\sum_lw_l\,h^l\colon B^l=h_{ijkl}W_{ij}W_{kl}$. A direct computation gives
+\begin{equation}\label{Bsum}
+ \sum_lw_l|B^l|^2=-\tfrac4{15}+\tfrac23|W|^2+\tfrac65\det W .
+\end{equation}
+In $\frac56|h|^2-2J$ the terms with $|h|^2$ cancel, and
+\begin{align*}
+ \tfrac56|h|^2-2J&=\tfrac{221}{2646}-\tfrac{79}{735}|W|^2-\tfrac{68}{49}\det W+\sum_lw_l\Big(2|h^l|^2+\tfrac27h^l\colon B^l\Big)\\
+ &=\tfrac{163}{1890}-\tfrac4{35}|W|^2-\tfrac75\det W+2\sum_lw_l\big|h^l+\tfrac1{14}B^l\big|^2 ,
+\end{align*}
+where \eqref{Bsum}, multiplied by $\frac1{98}$, was used in the second line. Since $w_l\ge0$, the last sum is nonnegative.
+\end{proof}
+
+\begin{proposition}\label{etabound}
+Let $\av{\chi_2^{(n)}}=\frac12$ and $\|\chi_2^{(n)}W^{(n)}\|\to0$. Then $\limsup_n\eta^{(n)}\le\frac{119}{144}$.
+\end{proposition}
+\begin{proof}
+Replace $W$ by $\widehat W$ from Lemma~\ref{seq} and $R$ by $\frac16I-\widehat W$ in the expression of $J$ through $(R,h)$. This expression is a polynomial and all fields are bounded in every $L^p$, so all averages change by $o(1)$. By Plancherel and \eqref{RW}, $\av{|W|^2}=\frac14+\frac1{12}=\frac13$. Write $\av{\cdot}_1=2\av{\chi_1\,\cdot}$ and $\av{\cdot}_2=2\av{\chi_2\,\cdot}$ for the averages over the phases. Then
+\[
+ \av{|\widehat W|^2}_1=\tfrac23+o(1),\qquad \av{\det\widehat W}_1=\tfrac1{108}+o(1),\qquad H_1+H_2=2N,\quad H_i:=\av{|h|^2}_i .
+\]
+Lemma~\ref{Jform} and \eqref{null} give $\av J_1=\frac1{540}+\frac1{12}H_2+o(1)$. Averaging Lemma~\ref{sos} over the soft phase,
+\[
+ \tfrac56H_1-\tfrac1{270}-\tfrac16H_2\ \ge\ \tfrac{163}{1890}-\tfrac4{35}\cdot\tfrac23-\tfrac75\cdot\tfrac1{108}+o(1)=-\tfrac{11}{3780}+o(1).
+\]
+With $H_2=2N-H_1$ this is $H_1\ge\frac{N}{3}+\frac1{270}-\frac{11}{3780}+o(1)=\frac5{252}+o(1)$. Finally $\eta=H_2/(2N)=1-\frac{35}4H_1\le\frac{119}{144}+o(1)$.
+\end{proof}
+
+\subsection{The trial field}
+
+Let $C_*(\chi_2^{(n)})\to C_*$, isotropic with moduli $(24/17,\mu)$. Then $C_*E^\alpha=2\mu E^\alpha$. For real numbers $a,b$ the fields
+\[
+ e^\alpha=E^\alpha+a\,\sym(RE^\alpha)+b\,T_4\colon E^\alpha
+\]
+are admissible in \eqref{cell}: $\sym(RE^\alpha)=e(E^\alpha\nabla\phi)$ and $T_4\colon E^\alpha$ is a Hessian. So
+\begin{equation}\label{trial}
+ 2\mu\ \le\ \liminf_n\ \tfrac15\sum_\alpha\av{e^\alpha\colon Ce^\alpha}.
+\end{equation}
+At each point, with $\sum_\alpha E^\alpha_{kl}E^\alpha_{mn}$ as above and \eqref{Lnorm},
+\begin{align}
+ \sum_\alpha(\tr e^\alpha)^2&=(a+b)^2\big(|R|^2-\tfrac13(\tr R)^2\big),\label{en1}\\
+ \sum_\alpha|e^\alpha|^2&=5+\tfrac{10}3a\tr R+\tfrac43b\tr R+a^2\big(\tfrac{11}{12}|R|^2+\tfrac14(\tr R)^2\big)+\tfrac43ab|R|^2\notag\\
+ &\quad+b^2\big(\tfrac{11}{21}|R|^2-\tfrac3{35}(\tr R)^2+|h|^2\big),\label{en2}
+\end{align}
+and $e\colon C_ie=(K_i-\frac23\mu_i)(\tr e)^2+2\mu_i|e|^2$. In the soft phase $\tr R=-\frac12$. In the hard phase $\tr R=\frac12$ and $\av{|R|^2}_2\to\frac1{12}$, hence $\av{|R|^2}_1\to\frac12-\frac1{12}=\frac5{12}$. With $\av{|h|^2}_1=2N(1-\eta)$ and $\av{|h|^2}_2=2N\eta$ the average on the right side of \eqref{trial} is, for fixed $a$ and $b$ and with $\eta=\eta^{(n)}$, up to $o(1)$ equal to
+\begin{equation}\label{quad}
+ 3+\tfrac13a+\tfrac2{15}b+\tfrac7{45}a^2+\tfrac8{45}ab+\big(\tfrac{37}{450}+\tfrac{4}{175}\eta\big)b^2 .
+\end{equation}
+The sequence $\eta^{(n)}$ need not converge. But \eqref{quad} does not decrease when $\eta$ increases, so by Proposition~\ref{etabound} the lower limit in \eqref{trial} is at most the value of \eqref{quad} at $\eta=\frac{119}{144}$, for all $a,b$. Half of the minimum of \eqref{quad} over $a,b$ gives the bound
+\begin{equation}\label{mueta}
+ \mu\ \le\ \frac{861+632\,\eta}{56\,(11+8\,\eta)}\qquad\text{with}\quad \eta=\tfrac{119}{144},
+\end{equation}
+and the right side equals $\frac{3557}{2536}$. (Below and in the introduction the right side is also used as a function of $\eta\in[0,1]$.) This proves the upper bound in Theorem~\ref{main}. The trivial value $\eta=1$ gives $\frac{1493}{1064}$, and $\eta=0$ gives the Hashin--Shtrikman value $\frac{123}{88}$.
+
+\begin{remark}[A better bound, due to \cite{U9}]\label{better}
+The comment \cite{U9} proves positivity of $W$ in a different way, by a projection argument, and then uses the average of $\det W$ and the same completion of the square. In addition it uses a property of the product $P_{iabc}=W_{ij}(T_4)_{jabc}$: if $n,p,q$ are orthonormal, the Fourier coefficients of $P$ at frequencies parallel to $n$ satisfy $\widehat P_{ppqq}=\widehat P_{qqpp}$. Together with the fact that $\cof W$ has divergence-free rows, this leads to a lower bound for the last sum in the proof of Lemma~\ref{sos},
+\[
+ \Big\langle\sum_lw_l\big|h^l+\tfrac1{14}B^l\big|^2\Big\rangle_1\ \ge\ \tfrac7{32400}+o(1),
+\]
+which we estimated by zero. Then $\limsup_n\eta^{(n)}\le\frac{10661}{12960}$, and \eqref{mueta} with this value gives $M\le\frac{319577}{227848}$. We went through this argument and found it correct; the identities on which it rests are checked in \texttt{verify\_comment\_bound.py}. It is not a result of this paper.
+\end{remark}
+
+\section{The lower bound}\label{sec:lower}
+
+\subsection{Laminates with a state matrix}
+
+Let $\Pairs$ be the smallest closed set of pairs $(C,S)$, $S\in\Sym$, with the following properties.
+\begin{itemize}
+\item $(C_2,0)\in\Pairs$, and $(C_1,S)\in\Pairs$ for all $S\in\Sym$ with $S\ge0$ and $\tr S=1$.
+\item If $(A,S_A),(B,S_B)\in\Pairs$ and $S_A-S_B$ is a multiple of $n\otimes n$, $|n|=1$, then the laminate of $A$ and $B$ with normal $n$ and volume fractions $\rho,1-\rho$, together with $\rho S_A+(1-\rho)S_B$, belongs to $\Pairs$.
+\end{itemize}
+By construction $\tr S$ is the volume fraction of the soft phase, $S\ge0$, and $C_1\le C\le C_2$. The set $\Pairs$ is invariant under rotations.
+
+If $(C,S)\in\Pairs$ and $\tr S=\frac12$, then $C\in\GC$. To see this, let $\GC_\theta$ be the closed set of all effective tensors of mixtures with volume fraction $\theta$ of the soft phase, so that $\GC=\GC_{1/2}$, and consider the set of all pairs $(C,S)$ with $S\ge0$, $\tr S\le1$ and $C\in\GC_{\tr S}$. It contains the pairs in the first property above, and it is closed under lamination. It is also a closed set. Let $C_k\in\GC_{\theta_k}$, $C_k\to C$ and $\theta_k\to\theta$. If $\theta=0$ or $\theta=1$, the Voigt and Reuss bounds give $C=C_2$ or $C=C_1$. If $0<\theta<1$, then by laminating $C_k$ with a small amount of one of the pure phases one obtains tensors in $\GC_\theta$; the amount tends to zero, so these tensors converge to $C$ as well, and $C\in\GC_\theta$. Hence this set contains $\Pairs$.
+
+\begin{lemma}\label{state}
+For all $(C,S)\in\Pairs$,
+\begin{equation}\label{rule}
+ C\big(I+\tfrac97S\big)=\big(6-\tfrac{18}7\tr S\big)I+\tfrac{18}7S .
+\end{equation}
+In particular, if $S=\frac16I$ and $C$ is isotropic, its bulk modulus is $\frac{24}{17}$.
+\end{lemma}
+\begin{proof}
+For $(C_2,0)$ this is $C_2I=6I$. For $(C_1,S)$ with $\tr S=1$ the left side is $\frac13\cdot\frac{30}7I+2I+\frac{18}7S=\frac{24}7I+\frac{18}7S$. For a laminate let $S_A-S_B=\tau\,n\otimes n$. Take the constant strains $I+\frac97S_A$ and $I+\frac97S_B$ in the layers. Their difference $\frac97\tau\,n\otimes n$ is compatible with the normal $n$. The difference of the stresses, $-\frac{18}7\tau I+\frac{18}7\tau\,n\otimes n$, gives zero when applied to $n$. So this is the exact solution in the laminate, and averaging gives \eqref{rule}. The relation is preserved under limits. For $S=\frac16I$ it reads $\frac{17}{14}CI=\frac{36}7I$, so $3K=\frac{72}{17}$.
+\end{proof}
+
+For a unit vector $n$ let $n\odot v=\frac12(n\otimes v+v\otimes n)$ and let $Q_A(n)v=(A(n\odot v))n$ be the acoustic tensor. A laminate with a fraction $\rho$ of $A$ and $1-\rho$ of $C$ has the tensor $C+\rho\,\Lay(A,C,n)+O(\rho^2)$, with
+\begin{equation}\label{layer}
+ \Lay(A,C,n)E=DE-D\big(n\odot Q_A(n)^{-1}(DE)n\big),\qquad D=A-C .
+\end{equation}
+The error term and the Lipschitz constants of $\Lay$ in $A$ and $C$ are uniform for $C_1\le A,C\le C_2$.
+
+\subsection{The construction}
+
+Let $e_z$ be the third coordinate vector, $P_z=I-e_z\otimes e_z$. There are three stages.
+
+\emph{Stage 1.} For a unit vector $p$ and $0\le s\le1$ let $L_p(s)$ be the simple laminate with normal $p$ of the soft phase (fraction $s$) and the hard phase. Since $(C_1,p\otimes p)$ and $(C_2,0)$ are in $\Pairs$, so is $(L_p(s),s\,p\otimes p)$.
+
+\emph{Stage 2.} Let $m_1,m_2,m_3\perp e_z$ be the unit vectors with the polar angles $0^\circ$, $60^\circ$ and $120^\circ$ in the plane orthogonal to $e_z$. Let $K$ be the solution of
+\begin{equation}\label{odeK}
+ -\frac{dK}{ds}=\frac2s\cdot\frac13\sum_{j=1}^3\Lay\big(L_{p_j}(s),K,m_j\big),\qquad K(\tfrac12)=C_1,\qquad p_j=e_z\times m_j,
+\end{equation}
+for decreasing $s\in[\frac16,\frac12]$.
+
+\emph{Stage 3.} Let $n_1,\dots,n_6$ be unit vectors along the six axes of a regular icosahedron, and let $K_n(s)$ be $K(s)$, rotated so that $e_z$ becomes $n$. (It will turn out that $K$ is transversely isotropic, so this is well defined.) Let $C$ be the solution of
+\begin{equation}\label{odeC}
+ -\frac{dC}{ds}=\frac3s\cdot\frac16\sum_{j=1}^6\Lay\big(K_{n_j}(s),C,n_j\big),\qquad C(\tfrac13)=C_1,
+\end{equation}
+for decreasing $s\in[\frac16,\frac13]$.
+
+\begin{proposition}\label{limit}
+The solutions of \eqref{odeK} and \eqref{odeC} exist on the given intervals. $K(s)$ is transversely isotropic with axis $e_z$, $C(s)$ is isotropic, and $(K(s),sP_z)\in\Pairs$, $(C(s),sI)\in\Pairs$. In particular $C(\frac16)\in\GC$ is isotropic with bulk modulus $\frac{24}{17}$.
+\end{proposition}
+\begin{proof}
+\emph{Removing a direction.} Let $(B,X)\in\Pairs$, $n$ a unit vector in the range of $X$, and $a=1/(n\cdot X^{-1}n)$, the inverse being taken on the range. Then $X-a\,n\otimes n\ge0$ has rank one less than $X$, and its range is the part of the range of $X$ orthogonal to $X^{-1}n$. If $(A,X-a\,n\otimes n)\in\Pairs$, then laminating a fraction $\tau/a$ of $A$ into $B$ with normal $n$ gives the state $X-\tau\,n\otimes n$.
+
+\emph{Stage 2.} The pair $(C_1,\frac12P_z)$ is in $\Pairs$. Suppose that $(B,sP_z)\in\Pairs$. For $j=1,2,3$ successively remove $\tau\,m_j\otimes m_j$ in the way just described. The state $X$ is then $sP_z+O(\tau)$, and $X-a\,m_j\otimes m_j$ has rank one, so it equals $s'p'\otimes p'$ with $p'=p_j+O(\tau)$ and $s'=s+O(\tau)$, $a=s+O(\tau)$. We insert $L_{p'}(s')$. Since $\sum_jm_j\otimes m_j=\frac32P_z$, the state after one round is exactly $(s-\frac32\tau)P_z$, and by \eqref{layer} the tensor is
+\[
+ B+\frac\tau s\sum_j\Lay(L_{p_j}(s),B,m_j)+O(\tau^2).
+\]
+This is one step of the Euler method for \eqref{odeK} with step size $\frac32\tau$, up to $O(\tau^2)$. The right side of \eqref{odeK} is Lipschitz in $K$ in a neighbourhood of the compact set $\{C_1\le K\le C_2\}$, and the iterates stay in this set. So for $\tau\to0$ the iterates converge to the solution of \eqref{odeK}, which exists on the whole interval, and $(K(s),sP_z)\in\Pairs$.
+
+\emph{Symmetry in stage 2.} Let $K$ be transversely isotropic with axis $e_z$ and symmetric under reflections in planes containing $e_z$. The components of $\Lay(L_p(s),K,m)$ in a fixed frame are then trigonometric polynomials in the angle $\theta$ of $m$, which contain only the frequencies $0,2,4$, since $m$ and $-m$ give the same tensor and the tensor has order four. For the angles $0^\circ$, $60^\circ$ and $120^\circ$ the frequencies $2$ and $4$ average to zero. So the right side of \eqref{odeK} equals the average over all $m\perp e_z$, and it has the same symmetry as $K$. The equation restricted to tensors with this symmetry has a solution with initial value $C_1$, and by uniqueness it is $K$.
+
+\emph{Stage 3.} The pair $(C_1,\frac13I)$ is in $\Pairs$. Suppose that $(B,sI)\in\Pairs$ with $\frac16+2\tau\le s\le\frac13$, and remove $\tau\,n_j\otimes n_j$ successively for $j=1,\dots,6$. Since $\sum_jn_j\otimes n_j=2I$, the state $X$ satisfies $(s-2\tau)I\le X\le sI$ throughout the round. The matrix $Z=X-a\,n_j\otimes n_j$ has as its range the plane orthogonal to $n'=X^{-1}n_j/|X^{-1}n_j|=n_j+O(\tau)$. Let $s_1\le s_2$ be its eigenvalues on this plane and $u_1,u_2$ orthonormal eigenvectors. The eigenvalues of $X$ and $Z$ interlace, so
+\[
+ \tfrac16\le s-2\tau\le s_1\le s_2\le s\le\tfrac13 .
+\]
+The pairs
+\[
+ \big(K_{n'}(s_1),\,s_1(u_1\otimes u_1+u_2\otimes u_2)\big)\qquad\text{and}\qquad\big(C_1,\,s_1u_1\otimes u_1+(1-s_1)u_2\otimes u_2\big)
+\]
+are in $\Pairs$, and their states differ by a multiple of $u_2\otimes u_2$. We laminate them with normal $u_2$ and the fraction $\rho=(s_2-s_1)/(1-2s_1)\le6\tau$ of the second. The state of this laminate is $s_1u_1\otimes u_1+s_2u_2\otimes u_2=Z$, and its tensor $A$ satisfies $|A-K_{n'}(s_1)|=O(\tau)$. Since $K$ is continuously differentiable in $s$, also $|A-K_{n_j}(s)|=O(\tau)$. We insert this $A$. The state after one round is exactly $(s-2\tau)I$, and the tensor is $B+\frac\tau s\sum_j\Lay(K_{n_j}(s),B,n_j)+O(\tau^2)$. This is an Euler step for \eqref{odeC} with step size $2\tau$, and convergence follows as before.
+
+\emph{Symmetry in stage 3.} If $C$ is isotropic, $\Lay(K_n(s),C,n)$ is a transversely isotropic tensor with axis $n$ whose components are even polynomials in $n$ of degree at most four. The twelve points $\pm n_j$ form a spherical design of strength five, so the sum in \eqref{odeC} is the average over the sphere, which is isotropic. By uniqueness, $C(s)$ is isotropic.
+
+The last statement is Lemma~\ref{state} with $S=\frac16I$.
+\end{proof}
+
+\subsection{Scalar equations}
+
+Let $k$ and $r$ be the coefficients of $K(s)$ on the unit matrices $P_z/\sqrt2$ and $e_z\otimes e_z$, let $q$ be the coefficient that couples them, and let $g$ and $\ell$ be the eigenvalues of $K(s)$ on the in-plane and out-of-plane shears (that is, twice the shear moduli). Relation \eqref{rule} with $S=sP_z$ gives
+\begin{equation}\label{qr}
+ \tfrac{q}{\sqrt2}=6-\tfrac{18}7s-\big(1+\tfrac97s\big)k,\qquad r=6-\tfrac{36}7s-2\big(1+\tfrac97s\big)\tfrac q{\sqrt2}.
+\end{equation}
+So $k,g,\ell$ determine $K$, and $c=2\mu$ determines the isotropic tensor $C(s)$. Inserting the explicit tensor $L_p(s)$ in \eqref{odeK}, one finds that the three equations are not coupled:
+\begin{align}
+ -k'&=\frac{7\,\big(3(1+s)k^2-4k+32s-64\big)}{2s\,(24s^2-24s-49)},\label{eqp}\\
+ -\ell'&=\frac1s\Big(\frac4{1+s}-\frac{\ell^2}{4-2s}\Big),\label{eqh}\\
+ -g'&=F_g(s,g):=\frac{(1+s)(12s^2-12s-35)\,g^2-12(4s^2-4s-7)\,g+224-112s}{2s\,(49+24s-24s^2)},\label{eqg}
+\end{align}
+with the initial values $k(\frac12)=\frac83$, $\ell(\frac12)=2$ and $g(\frac12)=2$. The first two have the solutions
+\begin{equation}\label{closed}
+ k(s)=\frac{16(7-3s)}{3(7+8s)},\qquad \ell(s)=\frac{4-2s}{1+s},
+\end{equation}
+as one checks by substitution. With \eqref{qr} this gives $r=\frac{2(49+6s-54s^2)}{3(7+8s)}>0$. Inserting $K(s)$ in \eqref{odeC} and taking the trace on trace-free matrices gives, with $D(s)=54s^2-6s-49$,
+\begin{equation}\label{eqc}
+\begin{aligned}
+ -c'&=F_c(s,g(s),c),\qquad c(\tfrac13)=2,\\
+ F_c(s,g,c)&=\frac1{5s}\left(\frac{3(54s^3+56s^2-64s-63)}{(s-2)D(s)}\,c^2+\frac{3(18s^2-6s-7)}{D(s)}\,c+6g-\frac{36(s-1)(3s-7)}{D(s)}\right).
+\end{aligned}
+\end{equation}
+By Proposition~\ref{limit}, $M\ge\frac12c(\frac16)$.
+
+\subsection{A certified value}
+
+$F_c$ is increasing in $g$. So the comparison theorem for scalar equations can be used twice. Put $x=\frac12-s\in[0,\frac13]$ and $t=\frac13-s\in[0,\frac16]$. Appendix~\ref{app} gives polynomials $G(x)$ and $\Gamma(t)$ with rational coefficients, $G(0)=\Gamma(0)=2$, which satisfy
+\begin{equation}\label{sub}
+\begin{aligned}
+ G'(x)&<F_g\big(\tfrac12-x,\,G(x)\big)&&(0\le x\le\tfrac13),\\
+ \Gamma'(t)&<F_c\big(\tfrac13-t,\,G(\tfrac16+t),\,\Gamma(t)\big)&&(0\le t\le\tfrac16).
+\end{aligned}
+\end{equation}
+The first line gives $g(\frac12-x)\ge G(x)$. Therefore $c$, as a function of $t$, satisfies $\frac{dc}{dt}\ge F_c(\frac13-t,G(\frac16+t),c)$, and the second line gives $c(\frac13-t)\ge\Gamma(t)$. Hence
+\[
+ M\ \ge\ \tfrac12\Gamma(\tfrac16)=\frac{1177097769467}{839808000000}>1.4016272 .
+\]
+After multiplication with the denominators, which have a fixed sign, the inequalities \eqref{sub} say that two polynomials with rational coefficients are positive on an interval. This was checked in exact arithmetic; see Section~\ref{sec:ver}. This completes the proof of Theorem~\ref{main}.\qed
+
+\begin{remark}
+For the usual sequential laminates with layers of the pure soft phase, the mean of the five shear moduli does not exceed $\frac75$ under the condition \eqref{iso} below, which minimal bulk modulus requires. In these laminates layers of the soft phase are added successively to a core of the hard phase. The statement does not cover other microstructures, and without \eqref{iso} it is false: the simple laminate has mean shear modulus $\frac{99}{70}$, but its bulk modulus is not minimal. With normals $n_k$ and weights $m_k$, $\sum m_k=1$, the effective tensor is given by $\frac12(C_*-C_1)^{-1}=\delta C^{-1}+\frac12\sum_km_k\Gamma(n_k)$ \cite{FM86,Milton02}, where for trace-free $E$ one has $E\colon\Gamma(n)E=|En|^2-\frac47(n\cdot En)^2$. The quantity $I\colon C_*I$ has its minimal value $\frac{216}{17}$ only if
+\begin{equation}\label{iso}
+ \sum_k m_k\,n_k\otimes n_k=\tfrac13I .
+\end{equation}
+By the Cauchy--Schwarz inequality, $\sum m_k(n_k\cdot En_k)^2\le\sum m_k|En_k|^2=\frac13|E|^2$, so under \eqref{iso} the eigenvalues $\gamma_1,\dots,\gamma_5$ of $\sum m_k\Gamma(n_k)$ on trace-free matrices lie in $[\frac17,\frac13]$, and their sum is $\frac{10}7-\frac17=\frac97$. The shear moduli are $1+\frac1{2(1+\gamma_i)}$, a convex function of $\gamma_i$. The mean of the five moduli is therefore largest at $(\frac17,\frac17,\frac13,\frac13,\frac13)$, where it is $\frac75$. By the Voigt bound, isotropic polycrystals made of laminates that satisfy \eqref{iso} have $\mu_*\le\frac75$.
+\end{remark}
+
+\section{Verification}\label{sec:ver}
+
+\subsection{Exact computations}
+Three short programs, written in Python with the library SymPy, use only exact arithmetic. The first two belong to the proof of Theorem~\ref{main}.
+\begin{itemize}
+\item \texttt{verify\_upper.py} computes $J$ from the definition \eqref{null} for a diagonal $W$ with symbolic entries and a general trace-free $h$ (nine parameters), and compares it with both formulas of Lemma~\ref{Jform}. It also checks \eqref{Lnorm}, \eqref{Bsum}, the sum-of-squares identity in the proof of Lemma~\ref{sos}, the energies \eqref{en1}--\eqref{quad} and the final numbers.
+\item \texttt{verify\_lower.py} derives \eqref{eqp}, \eqref{eqh}, \eqref{eqg} and \eqref{eqc} from \eqref{layer} with $6\times6$ matrices, checks \eqref{rule} for $L_p(s)$ and $K(s)$ and the solutions \eqref{closed} (called \texttt{p} and \texttt{h} in the program), and verifies \eqref{sub}. Positivity of a polynomial on an interval is concluded from the positivity of its Bernstein coefficients, after bisection of the interval if necessary.
+\item \texttt{verify\_comment\_bound.py} checks the algebraic identities and the constants in the argument of \cite{U9} that is described in Remark~\ref{better}. The analytic steps of that argument were checked by hand by Claude, also in a separate session; they are not covered by the program.
+\end{itemize}
+All checks pass.
+
+\subsection{Numerical experiments}\label{sec:num}
+The following floating-point experiments are not part of the proof.
+\begin{itemize}
+\item Numerical integration of \eqref{eqg} and \eqref{eqc} gives $\frac12c(\frac16)=1.40162731$. Integration of the equations for the full tensors, without use of the symmetry, gives the same value to ten digits.
+\item We built finite laminates as in the proof of Proposition~\ref{limit}. With 8, 16, 32 and 64 rounds of insertions in stages 2 and 3 the mean shear modulus was $1.4015746$, $1.4016036$, $1.4016161$ and $1.4016219$. The spread of the shear moduli was approximately halved each time, and the bulk modulus was $\frac{24}{17}$ up to rounding.
+\item We looked for a better upper bound by a semidefinite program that contains the equations of equilibrium, all isotropic quadratic null Lagrangians of the displacement gradient and $T_4$, the cubic ones with one additional factor $R$, and the condition $W\ge0$, with $W$ restricted to a grid with spacing $\frac16$. The optimal value was $1.4026025$, equal to $\frac{3557}{2536}$ within the accuracy of the solver. Restricting $W$ to a grid can only decrease this value, so already with the grid these conditions give nothing better. The Fourier condition of Remark~\ref{better} is not among them. Ten extensions by auxiliary fields, on a coarser grid, gave no improvement.
+\item In stage 3 we replaced the inserted material by $60$ other materials with states $\operatorname{diag}(s,s,z)$, $0<z<s$. None of them increased the shear modulus beyond rounding errors.
+\end{itemize}
+In the construction of Section~\ref{sec:lower} the parameter $\eta$ is about $0.656$. At this value the right side of \eqref{mueta} is about $1.40192$. So to close the gap one would have to improve both the restriction on $\eta$ and the trial field, or the construction.
+
+\subsection{Code}
+The programs and their output accompany this paper. The programs for the numerical experiments are in the folder \texttt{experiments}.
+
+\section*{Human and AI contributions}
+The author chose the problem and wrote the prompts. The mathematics, the programs and the text were produced by AI systems. An earlier version of the work, with the bounds $7/5\le M$ and $M\le1493/1064$ minus about $10^{-6}$ and the argument in the last remark of Section~\ref{sec:lower}, was produced with Gemini Neon Medium (Google), used through Antigravity, and revised after two rounds of review by Gemini Neon (Google). The bounds of Theorem~\ref{main}, Lemma~\ref{pos}, the construction of Section~\ref{sec:lower}, the programs, the literature search and the text were produced by Claude Opus 5.6 (Anthropic). Claude reviewed earlier versions of the proofs, the first draft of the paper and the later changes in a separate session. These reviews found no error that affects the bounds; they led to more detailed convergence arguments, to the closed forms \eqref{closed}, and to corrections in the description of earlier work. Gemini Neon then examined the second draft. It found no error in the theorem and pointed out three small gaps in the exposition, which have been closed. It also proposed the short argument with one additional lamination that is used in stage 3 of the proof of Proposition~\ref{limit}; this argument replaces a longer lemma and was checked and completed by Claude. Codex (OpenAI, GPT-6.3 Astra Light) then tested the third draft. It found no error in the two bounds. It pointed out a wrong description of the three directions in stage 2, a limit in the proof of the upper bound that need not exist, and statements in the introduction and in the last remark of Section~\ref{sec:lower} that lacked a condition. These points were checked and corrected by Claude. After this, the comment \cite{U9} became known; Claude checked its upper bound, also in a separate session, and added the comparison with it. The author has not checked the proofs, the programs or the text of this version. The paper has not been peer reviewed. The author takes responsibility for the content.
+
+\appendix
+\section{The polynomials \texorpdfstring{$G$ and $\Gamma$}{G and Gamma}}\label{app}
+$G(x)=\sum_{i=0}^{10}G_ix^i$ and $\Gamma(t)=\sum_{i=0}^{8}\Gamma_it^i$ with the following exact decimal coefficients.
+\begin{center}
+\begin{tabular}{rrr}
+\toprule
+$i$&$G_i$&$\Gamma_i$\\\midrule
+0&2&2\\
+1&2.399999&4.033306\\
+2&1.919997&3.99374\\
+3&1.448747&3.556757\\
+4&1.179024&3.787429\\
+5&0.95525&4.430444\\
+6&1.694765&5.068433\\
+7&$-$3.673426&3.763101\\
+8&17.656051&31.727498\\
+9&$-$31.900221&\\
+10&30.576448&\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{thebibliography}{99}
+\bibitem{ACN07} N. Albin, S. Conti, V. Nesi, Improved bounds for composites and rigidity of gradient fields, Proc. R. Soc. A 463 (2007), 2031--2048. \href{https://doi.org/10.1098/rspa.2007.1863}{doi:10.1098/rspa.2007.1863}.
+\bibitem{BCO81} J. M. Ball, J. C. Currie, P. J. Olver, Null Lagrangians, weak continuity, and variational problems of arbitrary order, J. Funct. Anal. 41 (1981), 135--174. \href{https://doi.org/10.1016/0022-1236(81)90085-9}{doi:10.1016/0022-1236(81)90085-9}.
+\bibitem{BM88} J. G. Berryman, G. W. Milton, Microgeometry of random composites and porous media, J. Phys. D: Appl. Phys. 21 (1988), 87--94. \href{https://doi.org/10.1088/0022-3727/21/1/013}{doi:10.1088/0022-3727/21/1/013}.
+\bibitem{CG26} A. Cherkaev, L. Gibiansky, Optimal isotropic three-material conducting composites with an ideal conductor, in the plane and in space, preprint, \href{https://arxiv.org/abs/2611.29235}{arXiv:2611.29235} (2026).
+\bibitem{EFW25} S. Eberle, A. Figalli, G. S. Weiss, Complete classification of global solutions to the obstacle problem, Ann. of Math. 201 (2025), no. 1. \href{https://doi.org/10.4007/annals.2025.201.1.3}{doi:10.4007/annals.2025.201.1.3}.
+\bibitem{FM86} G. A. Francfort, F. Murat, Homogenization and optimal bounds in linear elasticity, Arch. Rational Mech. Anal. 94 (1986), 307--334. \href{https://doi.org/10.1007/BF00280908}{doi:10.1007/BF00280908}.
+\bibitem{HS63} Z. Hashin, S. Shtrikman, A variational approach to the theory of the elastic behaviour of multiphase materials, J. Mech. Phys. Solids 11 (1963), 127--140. \href{https://doi.org/10.1016/0022-5096(63)90060-7}{doi:10.1016/0022-5096(63)90060-7}.
+\bibitem{Kern26} C. Kern, Limits to the elastic moduli of three-dimensional composites, preprint, \href{https://arxiv.org/abs/2612.35862}{arXiv:2612.35862} (2026).
+\bibitem{Liu10} L. P. Liu, Hashin--Shtrikman bounds and their attainability for multi-phase composites, Proc. R. Soc. A 466 (2010), 3693--3713. \href{https://doi.org/10.1098/rspa.2009.0554}{doi:10.1098/rspa.2009.0554}.
+\bibitem{Liu11} L. Liu, New optimal microstructures and restrictions on the attainable Hashin--Shtrikman bounds for multiphase composite materials, Philos. Mag. Lett. 91 (2011), 473--482. \href{https://doi.org/10.1080/09500839.2011.586373}{doi:10.1080/09500839.2011.586373}.
+\bibitem{LJL07} L. P. Liu, R. D. James, P. H. Leo, Periodic inclusion--matrix microstructures with constant field inclusions, Metall. Mater. Trans. A 38 (2007), 781--787. \href{https://doi.org/10.1007/s11661-006-9019-z}{doi:10.1007/s11661-006-9019-z}.
+\bibitem{Milton02} G. W. Milton, The Theory of Composites, Cambridge University Press, 2002. \href{https://doi.org/10.1017/CBO9780511613357}{doi:10.1017/CBO9780511613357}.
+\bibitem{Milton21} G. W. Milton, Some open problems in the theory of composites, Phil. Trans. R. Soc. A 379 (2021), 20200115. \href{https://doi.org/10.1098/rsta.2020.0115}{doi:10.1098/rsta.2020.0115}.
+\bibitem{PC91062} Physics Commons, problem PC-91062, with proposal 9414 by X. Zhang and Z. Cui, result 12553 by Y. Ma, and submission 15537 by D. Titov, \url{https://openrsi.foundation/openrsi-physics/commons/p/PC-091062/} (accessed 30 December 2026).
+\bibitem{U9} u9lyfish (GitHub user name), comment on submission 15537 to Physics Commons, problem PC-91062, 30 December 2026, 22:31 UTC, \url{https://github.com/OpenRSI-Foundation/physics-commons/issues/15537\#issuecomment-8236693658} (accessed 30 December 2026).
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,4 @@
+  50 steps: scalar equations 1.401627309581, tensor equations 1.401627308916, spread of shear moduli 1.1e-15, K-24/17 = 4.0e-11
+ 100 steps: scalar equations 1.401627308946, tensor equations 1.401627308905, spread of shear moduli 1.1e-15, K-24/17 = 2.7e-12
+ 200 steps: scalar equations 1.401627308906, tensor equations 1.401627308904, spread of shear moduli 1.6e-15, K-24/17 = 1.8e-13
+ 400 steps: scalar equations 1.401627308904, tensor equations 1.401627308904, spread of shear moduli 3.6e-15, K-24/17 = 1.6e-14

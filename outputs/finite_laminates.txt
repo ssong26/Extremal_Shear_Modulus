@@ -1,0 +1,4 @@
+  8 rounds: mean shear modulus 1.4015746, spread 3.28e-03, K-24/17 = -6.7e-16, residual of (5.1) 3.6e-15
+ 16 rounds: mean shear modulus 1.4016036, spread 1.65e-03, K-24/17 = -8.9e-16, residual of (5.1) 6.2e-15
+ 32 rounds: mean shear modulus 1.4016161, spread 8.35e-04, K-24/17 = 2.2e-16, residual of (5.1) 1.1e-14
+ 64 rounds: mean shear modulus 1.4016219, spread 4.19e-04, K-24/17 = -8.9e-16, residual of (5.1) 1.7e-14
